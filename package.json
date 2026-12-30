@@ -1,10 +1,11 @@
 {
   "name": "starbish-browser",
-  "version": "1.0.0",
+  "version": "1.8.0",
   "description": "Starbish Browser - Privacy-first web browser combining Mullvad zero-telemetry & amnesic security with Brave speed and ad-blocking.",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
+    "test": "node --test test/*.test.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder --linux deb AppImage --publish never"
   },
@@ -21,14 +22,14 @@
     "name": "drylexx3",
     "email": "drylexx3@users.noreply.github.com"
   },
-  "license": "GPL-3.0",
+  "license": "GPL-3.0-only",
   "dependencies": {
-    "@ghostery/adblocker-electron": "^2.4.45",
+    "@ghostery/adblocker-electron": "^2.20.3",
     "cross-fetch": "^4.1.0"
   },
   "devDependencies": {
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.starbish.browser",
@@ -36,6 +37,18 @@
     "directories": {
       "output": "dist"
     },
+    "files": [
+      "src/**/*",
+      "assets/icon.png",
+      "assets/icon-*.png",
+      "assets/starbish-mark-small.svg",
+      "assets/starbish-mark.svg",
+      "assets/starbish-logo.png",
+      "package.json",
+      "LICENSE",
+      "README.md",
+      "docs/DESIGN.md"
+    ],
     "linux": {
       "maintainer": "Starbish Team <drylexx3@users.noreply.github.com>",
       "target": [
@@ -43,7 +56,27 @@
         "deb"
       ],
       "category": "Network;WebBrowser;",
-      "icon": "assets/icon.png"
+      "icon": "assets/icon.png",
+      "synopsis": "Navegador de privacidad amn\u00e9sico con escudo anti-rastreo y buscador Starbish",
+      "description": "Starbish Browser: navegador Electron de privacidad radical con sesi\u00f3n amn\u00e9sica, escudo de bloqueo de anuncios y rastreadores, DNS cifrado y buscador Starbish propio.",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
     }
-  }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "desktopName": "com.starbish.browser.desktop"
 }

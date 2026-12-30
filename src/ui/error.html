@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>No se pudo cargar — Starbish</title>
+<style>
+  /* Tokens en sync con src/ui/style.css — ver docs/DESIGN.md */
+  * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  body {
+    margin: 0; min-height: 100vh; color: #f2f6ff; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; padding: 40px 20px;
+    background: #070b14;
+  }
+  /* Marca integrada: SVG transparente, sin caja ni glow (docs/DESIGN.md) */
+  svg.logo { display: block; width: 72px; height: 72px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.4px; }
+  p { margin: 0; color: #a9bcd8; font-size: 14px; max-width: 560px; line-height: 1.65; word-break: break-all; }
+  code {
+    color: #7db3ec; background: rgba(47,123,255,.12); border: 1px solid rgba(125,179,236,.3);
+    border-radius: 8px; padding: 2px 9px; font-size: 12.5px;
+  }
+  a.retry {
+    margin-top: 8px; background: #2f6fd6; color: #fff;
+    text-decoration: none; border-radius: 999px; padding: 13px 34px; font-weight: 750; font-size: 14.5px;
+    
+    transition: transform .1s ease, filter .15s ease;
+  }
+  a.retry:hover { background: #3579e0; }
+  a.retry:focus-visible { outline: 2px solid #7db3ec; outline-offset: 3px; }
+  ::selection { background: rgba(47,123,255,.38); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  a.retry:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+  <svg class="logo" viewBox="0 0 96 96" role="img" aria-label="Starbish"><path d="M34 16 Q30 4 17 2 Q25 11 27 24 Q30 19 34 16Z" fill="#2f7bff"/><path d="M67 19 A34 34 0 1 0 70 73" fill="none" stroke="#2f7bff" stroke-width="10" stroke-linecap="round"/><path d="M24 62 A27 27 0 0 0 58 74" fill="none" stroke="#7db3ec" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="57" cy="16" rx="6" ry="3" transform="rotate(-22 57 16)" fill="#f2f6ff"/><path d="M29 54 Q19 61 21 73 Q30 69 34 59 Q31 55 29 54Z" fill="#f2f6ff"/><path d="M70 67 Q82 62 88 51 Q81 66 75 70 Q85 74 89 85 Q78 84 69 74Z" fill="#7db3ec"/><path d="M48 32 L52.4 43.6 L64 48 L52.4 52.4 L48 64 L43.6 52.4 L32 48 L43.6 43.6 Z" fill="#f2f6ff"/></svg>
+  <h1>No se pudo cargar esta página</h1>
+  <p id="detail"></p>
+  <p>Starbish no salta errores de certificado ni fuerza conexiones inseguras. Revisa tu conexión o la dirección e inténtalo otra vez.</p>
+  <a class="retry" id="retry" href="#">Reintentar</a>
+<script>
+  var params = new URLSearchParams(location.search);
+  var url = params.get('url') || '';
+  var desc = params.get('desc') || '';
+  var code = params.get('code') || '';
+  document.getElementById('detail').innerHTML =
+    '<code></code><br><span></span>';
+  document.querySelector('#detail code').textContent = url;
+  document.querySelector('#detail span').textContent =
+    (desc ? desc + ' ' : '') + (code ? '(error ' + code + ')' : '');
+  var retry = document.getElementById('retry');
+  if (/^https?:\/\//i.test(url)) retry.href = url;
+  else retry.style.display = 'none';
+</script>
+</body>
+</html>
